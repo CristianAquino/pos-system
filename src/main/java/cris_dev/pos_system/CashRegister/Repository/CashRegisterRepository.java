@@ -8,25 +8,33 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public interface CashRegisterRepository extends JpaRepository<CashRegisterEntity, UUID> {
     @Modifying
     @Query("""
-                UPDATE CashRegisterEntity c
-                SET c.softDelete = CURRENT_TIMESTAMP, c.status = 'I'
-                WHERE c.id = :id
+                UPDATE CashRegisterEntity cr
+                SET cr.softDelete = CURRENT_TIMESTAMP, cr.status = 'I'
+                WHERE cr.id = :id
             """)
     Integer softDelete(@Param("id") UUID id);
 
     @Modifying
     @Query("""
-                UPDATE CashRegisterEntity c
-                SET c.softDelete = null, c.status = 'I'
-                WHERE c.id = :id
+                UPDATE CashRegisterEntity cr
+                SET cr.softDelete = null, cr.status = 'I'
+                WHERE cr.id = :id
             """)
     Integer restoreSoftDelete(@Param("id") UUID id);
+
+    @Query("""
+                SELECT cr
+                FROM CashRegisterEntity cr
+                WHERE cr.id = :id AND cr.status = 'I' AND cr.softDelete IS NULL
+            """)
+    Optional<CashRegisterEntity> cashRegisterOpen(@Param("id") UUID id);
 
     boolean existsByName(String name);
 
@@ -39,4 +47,8 @@ public interface CashRegisterRepository extends JpaRepository<CashRegisterEntity
     List<CashRegisterEntity> findBySoftDeleteIsNotNull();
 
     List<CashRegisterEntity> findByStatusAndSoftDeleteIsNull(String status);
+
+    boolean existsByIdAndStatus(
+            UUID id,
+            String status);
 }
