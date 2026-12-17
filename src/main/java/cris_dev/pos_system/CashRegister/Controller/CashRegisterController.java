@@ -50,7 +50,7 @@ public class CashRegisterController {
     public ResponseEntity<CashRegisterResponse> patchCashRegisterName(
             @PathVariable UUID id,
             @Valid @RequestBody CashRegisterPatchRequest payload) {
-        CashRegisterResponse cashRegister = cashRegisterService.updateCashRegister(
+        CashRegisterResponse cashRegister = cashRegisterService.updateCashRegisterName(
                 id,
                 payload);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(cashRegister);
@@ -59,10 +59,10 @@ public class CashRegisterController {
     @PatchMapping("update/{id}/status")
     public ResponseEntity<CashRegisterResponse> patchCashRegisterStatus(
             @PathVariable UUID id) {
-        CashRegisterResponse cashRegister = cashRegisterService.updateCashRegister(id);
+        CashRegisterResponse cashRegister = cashRegisterService.updateCashRegisterStatus(id);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(cashRegister);
     }
-    
+
     @PutMapping("soft_delete/{id}")
     public ResponseEntity<String> softDelete(@PathVariable UUID id) {
         String msg = cashRegisterService.softDeleteCashRegister(id);
