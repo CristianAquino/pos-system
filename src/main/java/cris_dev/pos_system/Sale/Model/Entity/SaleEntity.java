@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -42,7 +43,7 @@ public class SaleEntity {
     private String saleCode;
     @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal subtotal = BigDecimal.ZERO;
-    @Column(nullable = false)
+    @Column(nullable = false, insertable = false)
     private Integer ptax = 0;
     @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal tax = BigDecimal.ZERO;
@@ -50,4 +51,6 @@ public class SaleEntity {
     private BigDecimal total = BigDecimal.ZERO;
     @Column(length = 1, nullable = false)
     private String status = "A";
+    @Column(name = "soft_delete")
+    private OffsetDateTime softDelete;
 }
