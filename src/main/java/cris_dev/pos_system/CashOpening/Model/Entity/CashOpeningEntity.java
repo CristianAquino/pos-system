@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -51,9 +51,9 @@ public class CashOpeningEntity {
     @Column(name = "expect_cash_amount", precision = 10, scale = 2)
     private BigDecimal expectCashAmount;
     @Column(name = "opened_at", insertable = false, updatable = false)
-    private LocalDateTime openedAt;
+    private OffsetDateTime openedAt;
     @Column(name = "closed_at")
-    private LocalDateTime closedAt;
+    private OffsetDateTime closedAt;
     @Column(length = 1, nullable = false)
     private String status = "A";
 }
