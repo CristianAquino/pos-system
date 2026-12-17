@@ -9,6 +9,7 @@ CREATE TABLE pos_system_sales (
     tax NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK(tax>=0),
     total NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK(total>=0),
     status VARCHAR(1) NOT NULL DEFAULT 'A' CHECK(status IN ('A','I')),
+    soft_delete TIMESTAMPTZ DEFAULT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ DEFAULT NULL
 );

@@ -1,4 +1,5 @@
 DROP FUNCTION IF EXISTS fn_generate_sale_code();
+CREATE SEQUENCE IF NOT EXISTS seq_sale_code;
 CREATE OR REPLACE FUNCTION fn_generate_sale_code()
 RETURNS TRIGGER
 AS $$
@@ -7,15 +8,9 @@ DECLARE
     v_code VARCHAR := '';
 BEGIN
 
-    DECLARE
-        v_count INTEGER := 0;
     BEGIN
-        SELECT COUNT(id)
-        INTO v_count
-        FROM pos_system_sales;
-
-        v_count := v_count + 1;
-        v_code := 'S'||LPAD(v_count::TEXT,6,'0');
+        -- Generar código correlativo
+        v_code := 'S' || LPAD(NEXTVAL('seq_sale_code')::TEXT, 6, '0');
     END;
 
     BEGIN
@@ -26,7 +21,7 @@ BEGIN
     END;
 
     NEW.sale_code := v_code;
-    NEW.ptax := v_tax;
+    NEW.ptax := COALESCE(v_tax, 0);
 
     RETURN NEW;
 
